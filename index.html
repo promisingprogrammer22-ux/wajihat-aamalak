@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">حلول وصفحات ويب جاهزة للأعمال</title>
+
+  <script>
+    /* =========================================================================
+       عدّل اسمك ورقم واتسابك هنا فقط
+       ========================================================================= */
+    const CONFIG = {
+      // اسمك أو اسم خدمتك
+      businessName: "واجهة أعمالك بين يديك",
+
+      // رقم الواتساب الخاص بك (بدون علامة +)
+      whatsappNumber: "963994773839",
+
+      // الألوان (كحلي احترافي + أخضر واتساب)
+      colors: {
+        primary: "#0f172a",
+        primaryDark: "#020617",
+        accent: "#2563eb",
+        whatsapp: "#16a34a",
+        whatsappDark: "#15803d"
+      },
+
+      // 1. الواجهة الرئيسية (أول ما يراه الزائر)
+      heroBadge: "طرطوس والريف • تسليم سريع وعملي",
+      heroTitle: "حوّل حسابك أو مشروعك إلى صفحة جاهزة تجلب لك عملاء منظمين عبر واتساب",
+      heroSubtitle: "أبني صفحات هبوط ونماذج طلب وحجز سريعة تناسب العيادات، المكاتب الهندسية، المتاجر الصغيرة، والمهن المختلفة — تعمل برابط مباشر على الهاتف والكمبيوتر دون تعقيد.",
+      heroButtonText: "تواصل معي لطلب صفحتك أو نموذج تجريبي",
+      heroWhatsappMessage: "مرحباً، اطلعت على صفحتك وأود الاستفسار عن تجهيز صفحة هبوط أو نموذج طلب لمشروعي",
+
+      // 2. شرح مبسط عند الدخول (ما الذي تقدمه ولماذا تحتاجه؟)
+      introTitle: "ما هي صفحة الهبوط؟ ولماذا يحتاجها مشروعك؟",
+      introText: "بدلاً من أن يتوه الزبون بين عشرات المنشورات القديمة على فيسبوك أو إنستغرام، تمنحك صفحة الهبوط رابطاً واحداً نظيفاً يعرض خدماتك وموقعك وأوقات عملك بوضوح، مع أزرار مباشرة تنقل الزبون لمحادثة واتساب برسالة جاهزة ومحددة.",
+
+      // 3. المميزات
+      featuresTitle: "ما الذي يميز هذه الخدمة؟",
+      features: [
+        {
+          title: "✓ جاهزة للعمل على الهاتف والكمبيوتر",
+          desc: "تصميم خفيف وسريع يفتح فوراً من أي متصفح دون الحاجة لتنزيل تطبيقات."
+        },
+        {
+          title: "✓ تسليم برابط مباشر جاهز للمشاركة",
+          desc: "لا تحتاج لخبرة تقنية؛ تستلم رابطاً شغالاً تضعه في إعلاناتك أو بايو إنستغرام أو كرت العمل (QR)."
+        },
+        {
+          title: "✓ محددة السعر والنطاق والوقت",
+          desc: "اتفاق واضح منذ البداية على محتوى الصفحة وموعد التسليم دون مفاجآت أو تعقيدات."
+        }
+      ],
+
+      // 4. الخدمات المقدمة
+      servicesTitle: "الخدمات التي أقدمها",
+      services: [
+        {
+          name: "صفحة هبوط للعيادات والمكاتب الخدمية",
+          desc: "تعريف بالخدمات والموقع وأوقات الدوام مع أزرار حجز مواعيد مباشرة عبر واتساب.",
+          buttonText: "اطلب هذه الخدمة",
+          whatsappMessage: "مرحباً، أود الاستفسار عن صفحة هبوط لعيادة أو مكتب خدمي"
+        },
+        {
+          name: "نموذج طلب / كتالوج مصغّر للمتاجر",
+          desc: "عرض منظم للمنتجات أو الباقات يختار منها الزبون ويُرسل طلبه جاهزاً إلى واتساب.",
+          buttonText: "اطلب هذه الخدمة",
+          whatsappMessage: "مرحباً، أود الاستفسار عن نموذج طلب أو كتالوج مصغر لمتجر"
+        },
+        {
+          name: "صفحة تعريفية للمهن والحرف (حلاقة، صالون، صيانة)",
+          desc: "واجهة أنيقة بألوان مهنتك تعرض خدماتك وتسهل وصول الزبائن الجدد إليك.",
+          buttonText: "اطلب هذه الخدمة",
+          whatsappMessage: "مرحباً، أود الاستفسار عن صفحة تعريفية لمهنتي"
+        }
+      ],
+
+      // 5. كيف نعمل معاً؟ (3 خطوات)
+      stepsTitle: "كيف تستلم صفحتك في 3 خطوات بسيطة؟",
+      steps: [
+        { num: "1", title: "نتفق على التفاصيل", desc: "ترسل لي اسم مشروعك، خدماتك، موقعك، ورقم الواتساب." },
+        { num: "2", title: "التصميم والمعاينة", desc: "أجهّز لك الصفحة وأرسل رابطاً لتعاينها بنفسك وتطلب أي تعديل بسيط." },
+        { num: "3", title: "التسليم والتشغيل", desc: "تستلم الرابط النهائي الجاهز للاستخدام في الإعلانات والرسائل." }
+      ],
+
+      // 6. الدعوة الأخيرة للتواصل
+      ctaTitle: "هل تريد رؤية نموذج يناسب مهنتك؟",
+      ctaSubtitle: "راسلني مباشرة على واتساب واكتب نوع عملك، وسأرد عليك بالتفاصيل والخطوات.",
+      ctaButtonText: "راسلني الآن على واتساب",
+      ctaWhatsappMessage: "مرحباً، أريد رؤية نموذج صفحة يناسب طبيعة عملي",
+
+      year: "2026"
+    };
+  </script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-dark: #020617;
+      --accent: #2563eb;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-sm:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 64px 20px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.95rem;
+      margin-bottom: 16px;
+      line-height: 1.45;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-main:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .intro-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .intro-box h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .intro-box p {
+      color: #1e293b;
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.45rem;
+      margin-bottom: 26px;
+      color: var(--text);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+
+    .service-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .service-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .service-link {
+      background: #f1f5f9;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-right: 12px;
+      transition: 0.2s;
+    }
+
+    .service-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .footer-cta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .footer-cta h2 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .footer-cta p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 0 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.45rem; }
+      .service-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .service-link { margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo" id="nav-logo"></div>
+      <a href="#" class="btn-sm" id="nav-btn" target="_blank">تواصل واتساب</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <div class="badge" id="hero-badge"></div>
+      <h1 id="hero-title"></h1>
+      <p id="hero-subtitle"></p>
+      <a href="#" class="btn-main" id="hero-btn" target="_blank"></a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section>
+      <div class="intro-box">
+        <h2 id="intro-title"></h2>
+        <p id="intro-text"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="features-title"></h2>
+      <div class="grid-3" id="features-container"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="services-title"></h2>
+      <div id="services-container"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="steps-title"></h2>
+      <div class="grid-3" id="steps-container"></div>
+    </section>
+
+    <section class="footer-cta">
+      <h2 id="cta-title"></h2>
+      <p id="cta-subtitle"></p>
+      <a href="#" class="btn-main" id="cta-btn" target="_blank"></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="footer-copy"></div>
+  </footer>
+
+  <script>
+    function waLink(message) {
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    const root = document.documentElement;
+    root.style.setProperty("--primary", CONFIG.colors.primary);
+    root.style.setProperty("--primary-dark", CONFIG.colors.primaryDark);
+    root.style.setProperty("--accent", CONFIG.colors.accent);
+    root.style.setProperty("--whatsapp", CONFIG.colors.whatsapp);
+    root.style.setProperty("--whatsapp-dark", CONFIG.colors.whatsappDark);
+
+    document.getElementById("page-title").textContent = CONFIG.businessName;
+    document.getElementById("nav-logo").textContent = CONFIG.businessName;
+    document.getElementById("nav-btn").href = waLink(CONFIG.heroWhatsappMessage);
+
+    document.getElementById("hero-badge").textContent = CONFIG.heroBadge;
+    document.getElementById("hero-title").textContent = CONFIG.heroTitle;
+    document.getElementById("hero-subtitle").textContent = CONFIG.heroSubtitle;
+    const heroBtn = document.getElementById("hero-btn");
+    heroBtn.textContent = CONFIG.heroButtonText;
+    heroBtn.href = waLink(CONFIG.heroWhatsappMessage);
+
+    document.getElementById("intro-title").textContent = CONFIG.introTitle;
+    document.getElementById("intro-text").textContent = CONFIG.introText;
+
+    document.getElementById("features-title").textContent = CONFIG.featuresTitle;
+    const featuresContainer = document.getElementById("features-container");
+    CONFIG.features.forEach(f => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${f.title}</h3><p>${f.desc}</p>`;
+      featuresContainer.appendChild(card);
+    });
+
+    document.getElementById("services-title").textContent = CONFIG.servicesTitle;
+    const servicesContainer = document.getElementById("services-container");
+    CONFIG.services.forEach(s => {
+      const item = document.createElement("div");
+      item.className = "service-item";
+      item.innerHTML = `
+        <div>
+          <h4>${s.name}</h4>
+          <span>${s.desc}</span>
+        </div>
+        <a class="service-link" href="${waLink(s.whatsappMessage)}" target="_blank">${s.buttonText}</a>
+      `;
+      servicesContainer.appendChild(item);
+    });
+
+    document.getElementById("steps-title").textContent = CONFIG.stepsTitle;
+    const stepsContainer = document.getElementById("steps-container");
+    CONFIG.steps.forEach(st => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="step-num">${st.num}</div><h3>${st.title}</h3><p>${st.desc}</p>`;
+      stepsContainer.appendChild(card);
+    });
+
+    document.getElementById("cta-title").textContent = CONFIG.ctaTitle;
+    document.getElementById("cta-subtitle").textContent = CONFIG.ctaSubtitle;
+    const ctaBtn = document.getElementById("cta-btn");
+    ctaBtn.textContent = CONFIG.ctaButtonText;
+    ctaBtn.href = waLink(CONFIG.ctaWhatsappMessage);
+
+    document.getElementById("footer-copy").textContent =
+      `© ${CONFIG.year} ${CONFIG.businessName} — جميع الحقوق محفوظة`;
+  </script>
+</body>
+</html>
